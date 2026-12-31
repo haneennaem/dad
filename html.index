@@ -1,0 +1,43 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>dad's birthday</title>
+<meta name="claude:search" content="Interactive love letter. Pull the red thread to untie a scroll, which unrolls and types out an Arabic message.">
+<link href="https://fonts.googleapis.com/css2?family=Amiri&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#2a0711;--paper:#f6e8d2;--ink:#4a2a28;--thread:#e0264f;color-scheme:dark}
+body{margin:0;min-height:100vh;background:radial-gradient(#4a0d1d,var(--bg) 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Amiri,serif;color:var(--paper);overflow-x:hidden}
+#hint{font-size:1.4rem}
+svg{width:min(92vw,360px);touch-action:none;cursor:grab}
+#paper{width:min(84vw,340px);box-sizing:border-box;background:var(--paper);color:var(--ink);max-height:0;overflow:hidden;transition:max-height 2s ease;font-size:1.25rem;line-height:1.9}
+#paper div{padding:20px 24px;min-height:400px}
+h1{font-family:'Aref Ruqaa',serif;color:var(--thread);margin:0}
+#text{white-space:pre-wrap}
+.roll{width:min(90vw,365px);height:18px;border-radius:9px;background:linear-gradient(#fff3dc,#b99a6b)}
+.open svg,.open #hint,.open .first{display:none}
+.open #paper{max-height:80vh;overflow:auto}
+.roll:not(.first){display:none}.open .roll:not(.first){display:block}
+</style></head><body>
+<p id="hint">اسحب الخيط</p>
+<svg viewBox="0 0 360 220" role="button" tabindex="0" aria-label="افتح الجواب">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff3dc"/><stop offset="1" stop-color="#b99a6b"/></linearGradient></defs>
+<rect x="30" y="60" width="300" height="28" rx="14" fill="url(#g)"/>
+<g fill="none" stroke="#e0264f" stroke-width="3" stroke-linecap="round">
+<path id="bow" d="M180 74C140 40 140 100 180 74C220 40 220 100 180 74"/>
+<path id="thread"/></g>
+<circle id="knob" r="10" fill="#ff8aa3"/></svg>
+<div class="roll first" hidden></div><div class="roll"></div>
+<div id="paper"><div><h1>كل سنة وانت طيب يا حبيبي♡</h1><p id="text"></p></div></div>
+<div class="roll"></div>
+<script>
+const s=document.querySelector('svg'),t=document.getElementById('thread'),k=document.getElementById('knob'),out=document.getElementById('text'),bow=document.getElementById('bow');
+const msg="ربنا يخليك لينا ويديك الصحة وراحة البال ويفضل وجودك في حياتنا نعمة كبيرة .. ربنا يقدرني وافرحك واشوفك دايمًا مبسوط وناجح ومرتاح .. مهما اقول مش هوفيك حقك قصاد اللي بتعملهولنا ، ربنا يباركلي في عمرك وما يحرمنيش منك ابدًا ويفضل البيت عامر ب حسك و وجودك دايمًا.\n\بحبك يا احلى و أحن أب في الدنيا .\n\nمن أكتر حد بيحبك (بنتك حنونة♡)*";
+let down=false,done=false;
+function draw(x,y){t.setAttribute('d',`M180 74Q180 ${y} ${x} ${y}`);k.setAttribute('cx',x);k.setAttribute('cy',y)}
+draw(240,160);
+function open(){if(done)return;done=true;bow.style.display=t.style.display=k.style.display='none';
+setTimeout(()=>{document.body.classList.add('open');let i=0;const c=[...msg];const w=setInterval(()=>{out.textContent+=c[i++];if(i>=c.length)clearInterval(w)},60)},500)}
+s.onpointerdown=e=>{down=true;s.setPointerCapture(e.pointerId)};
+s.onpointerup=()=>{down=false;if(!done)draw(240,160)};
+s.onpointermove=e=>{if(!down||done)return;const r=s.getBoundingClientRect(),x=(e.clientX-r.left)*360/r.width,y=(e.clientY-r.top)*220/r.height;draw(x,y);if(Math.hypot(x-240,y-160)>70)open()};
+s.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')open()};
+</script></body></html>
